@@ -1,22 +1,31 @@
-# Import
-from flask import Flask, render_template,request, redirect
 
-
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# Página de contenidos en ejecución
-@app.route('/')
+# Página principal
+@app.route('/', methods=['GET', 'POST'])
 def index():
-    return render_template('index.html')
+    selected_project = None
 
+    if request.method == 'POST':
+        if 'button_python' in request.form:
+            selected_project = 'python'
 
-# Habilidades dinámicas
-@app.route('/', methods=['POST'])
-def process_form():
-    button_python = request.form.get('button_python')
-    return render_template('index.html', button_python=button_python)
+        elif 'button_discord' in request.form:
+            selected_project = 'discord'
+
+        elif 'button_html' in request.form:
+            selected_project = 'html'
+
+        elif 'button_db' in request.form:
+            selected_project = 'db'
+
+    return render_template(
+        'index.html',
+        selected_project=selected_project
+    )
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
